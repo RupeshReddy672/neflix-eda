@@ -1,13 +1,17 @@
 # Netflix Exploratory Data Analysis
 
-An exploratory data analysis (EDA) project that examines Netflix's catalog to identify patterns in content type, release and addition years, genres, countries, ratings, durations, directors, and content age.
+An exploratory data analysis of 8,807 Netflix movies and TV shows, using Python, Pandas, Matplotlib and Seaborn. I asked 10 questions about what Netflix offers and how its catalog grew, cleaned a messy real-world dataset, and answered each question with a chart.
 
 
 The analysis is implemented in [`netflix_eda.ipynb`](netflix_eda.ipynb), and the generated visualizations are stored in [`images/`](images/).
 
+
 ## Dataset
 
-The project uses [`data/netflix_titles.csv`](data/netflix_titles.csv), a catalog dataset containing 8,807 titles and 12 columns.
+
+[Netflix Movies and TV Shows](https://www.kaggle.com/datasets/shivamb/netflix-shows) on Kaggle: 8,807 titles with type, director, cast, country, date added, release year, rating, duration and genres. The catalog snapshot runs to September 2021.
+ 
+
 
 | Column | Description |
 |---|---|
@@ -25,6 +29,9 @@ The project uses [`data/netflix_titles.csv`](data/netflix_titles.csv), a catalog
 | `description` | Short title description |
 
 The catalog contains **6,131 movies** and **2,676 TV shows**, with releases ranging from 1925 to 2021.
+
+The dataset isn't included in this repo. To run the notebook, download `netflix_titles.csv` from Kaggle and put it in a `data/` folder.
+
 
 ## Analysis
 
@@ -45,7 +52,17 @@ The notebook covers:
 - The most common genres include International Movies, Dramas, Comedies, International TV Shows, and Documentaries.
 - Rajiv Chilaka is the most frequent director in the catalog, followed by Jan Suter and Raúl Campos.
 
+- **Movies dominate.** 70% of titles (6,131) are movies; 30% (2,676) are TV shows.
+- **Growth peaked in 2019.** Netflix added 1,424 movies in 2019, up from 253 in 2016. TV additions leveled off at about 590 a year in 2019–2020.
+- **The US leads by a wide margin.** The United States appears on 46% of titles with a known country, more than India, the UK and Canada combined.
+- **International content is the biggest genre.** "International Movies" (2,752) and "Dramas" (2,427) are the most common tags.
+- **Movies run about an hour and a half.** The median is 98 minutes; 64% run 80–120 minutes.
+- **Most shows don't get a second season.** 67% of TV shows have only one season.
+- **The catalog skews adult.** 46% of titles are rated for mature audiences (TV-MA, R or NC-17).
+- **TV arrives fresh; movies arrive older.** 52% of TV shows were added in their release year, compared with 30% of movies.
+
 These findings are based on the complete dataset and may change if the source CSV is updated.
+
 
 ## Visualizations
 
@@ -174,3 +191,28 @@ jupyter notebook netflix_eda.ipynb
 ```
 
 Run the notebook cells from top to bottom. The plotting cells save the generated PNG files into the `images/` directory.
+
+# Method 2
+## How to run
+ 
+```
+git clone https://github.com/RupeshReddy672/netflix-eda.git
+cd netflix-eda
+python -m venv .venv
+.venv\Scripts\activate        # Mac/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+jupyter notebook netflix_eda.ipynb
+```
+ 
+
+## Limitations
+ 
+- 30% of titles have no director and 9% have no country, so those results use only the titles with known values.
+- 2021 covers only January to September, so it looks lower than a full year would.
+- The data shows what Netflix listed, not what people watched.
+## What I learned / what I'd do next
+ 
+- Real data is messy: the cleaning step took longer than the analysis, and small issues (like durations in the rating column) would have broken later charts if I'd skipped it.
+- `explode()` is essential whenever one cell holds several values.
+- Next, I'd compare US and Indian content side by side and turn the best charts into an interactive Streamlit dashboard.
+ 
