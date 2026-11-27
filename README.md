@@ -168,6 +168,8 @@ All Python packages used for the development environment are listed in [`require
 
 ## Setup
 
+git clone https://github.com/RupeshReddy672/netflix-eda.git
+
 Clone or download the project, enter the project directory, and create a virtual environment:
 
 ```bash
@@ -192,18 +194,7 @@ jupyter notebook netflix_eda.ipynb
 
 Run the notebook cells from top to bottom. The plotting cells save the generated PNG files into the `images/` directory.
 
-# Method 2
-## How to run
- 
-```
-git clone https://github.com/RupeshReddy672/netflix-eda.git
-cd netflix-eda
-python -m venv .venv
-.venv\Scripts\activate        # Mac/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-jupyter notebook netflix_eda.ipynb
-```
- 
+
 
 ## Limitations
  
